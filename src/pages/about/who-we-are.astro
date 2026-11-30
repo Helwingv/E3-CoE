@@ -4,10 +4,10 @@ import { site } from "../../config/site";
 
 /**
  * Hero image for this page.
- * Put the file in public/images/ (landscape 3:2, WebP) and set its path
- * here, e.g. "/images/who-we-are-hero.jpg". Until then the hero shows the logo.
+ * Antoine's corrected image (Nov 30, 2026), 1200x900 (4:3) WebP in public/images/.
+ * Set to undefined to show the logo instead.
  */
-const heroImage: string | undefined = undefined;
+const heroImage: string | undefined = "/images/who-we-are-hero.webp";
 const heroImageAlt = "Education, business and infrastructure arrows rising over a city at night";
 
 const about = [
@@ -54,10 +54,10 @@ const about = [
           <img
             src={heroImage}
             alt={heroImageAlt}
-            width="1536"
-            height="1024"
+            width="1200"
+            height="900"
             fetchpriority="high"
-            class="w-full aspect-[3/2] rounded-2xl object-cover shadow-lg border-4 border-white/20"
+            class="w-full aspect-[4/3] rounded-2xl object-cover shadow-lg border-4 border-white/20"
           />
         ) : (
           <div class="aspect-[16/10] rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">

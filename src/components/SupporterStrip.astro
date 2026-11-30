@@ -1,13 +1,45 @@
 ---
+/**
+ * Partners and supporters logos on the home page. Each opens the partner's site.
+ * Logos live in public/images/partners/ (transparent PNG). `showName` adds the
+ * name as text beside a logo that has no name of its own in it.
+ */
+const partners = [
+  { name: "Smith Gruppe", href: "https://smithgruppe.com", logo: "/images/partners/smith-gruppe.png", width: 364, height: 400 },
+  { name: "A-PLUS Community Solutions", href: "https://a-plus.net", logo: "/images/partners/a-plus.png", width: 189, height: 193 },
+  { name: "Mizar Solutions", href: "https://mizar.solutions/", logo: "/images/partners/mizar-mark.png", width: 200, height: 200, showName: true },
+  { name: "Flash Grants", href: "https://flash-grants.com/", logo: "/images/partners/flash-grants.png", width: 903, height: 160 }
+];
 ---
-<section class="bg-gray-50">
-  <div class="mx-auto max-w-7xl px-4 py-8">
-    <div class="text-sm text-gray-600 mb-3">Supporters & Partners</div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 opacity-80">
-      <img src="/logo.svg" alt="Supporter 1" class="h-8" />
-      <img src="/logo.svg" alt="Supporter 2" class="h-8" />
-      <img src="/logo.svg" alt="Supporter 3" class="h-8" />
-      <img src="/logo.svg" alt="Supporter 4" class="h-8" />
+<section class="bg-gray-50 border-t border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 py-12">
+    <div class="text-center">
+      <div class="text-[#5B9BD5] text-sm font-bold uppercase tracking-widest">Partners & Supporters</div>
+      <h2 class="mt-2 text-2xl md:text-3xl font-bold text-slate-900">Working Together For Our Communities</h2>
     </div>
+    <ul class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      {partners.map((p) => (
+        <li>
+          <a
+            href={p.href}
+            target="_blank"
+            rel="noopener"
+            title={p.name}
+            class="flex h-32 items-center justify-center gap-3 rounded-2xl bg-white border border-slate-200 px-5 hover:shadow-md hover:border-[#5B9BD5] transition"
+          >
+            <img
+              src={p.logo}
+              alt={p.showName ? "" : p.name}
+              width={p.width}
+              height={p.height}
+              loading="lazy"
+              class={p.showName ? "h-12 w-12 flex-none object-contain" : "max-h-20 max-w-full w-auto h-auto object-contain"}
+            />
+            {p.showName && <span class="text-base sm:text-lg font-bold leading-tight text-[#294F73]">{p.name}</span>}
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
