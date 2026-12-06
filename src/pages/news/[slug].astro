@@ -5,12 +5,13 @@ export const prerender = false;
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getServerSupabase } from "../../lib/serverSupabase";
 import { marked } from "marked";
+import { staticNews } from "../../data/featured";
 
 const { slug } = Astro.params;
 
 const supabase = getServerSupabase();
 
-const { data: article } = supabase
+const { data: dbArticle } = supabase
   ? await supabase
   .from(TABLES.news)
   .select("*")
@@ -18,6 +19,9 @@ const { data: article } = supabase
   .eq("is_published", true)
   .maybeSingle()
   : { data: null };
+
+const staticArticle = staticNews.find((a) => a.slug === slug);
+const article: any = dbArticle ?? staticArticle;
 
 if (!article) {
   return new Response(null, { status: 404 });
@@ -60,6 +64,20 @@ const publishedDate = new Date(article.published_at).toLocaleDateString("en-US",
     </div>
 
     <!-- Featured Image -->
+    {!article.image_url && staticArticle?.image && (
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
+        <div class="rounded-2xl overflow-hidden shadow-2xl bg-slate-100 flex items-center justify-center" style={staticArticle.image.bg ? `background:${staticArticle.image.bg}` : undefined}>
+          <img
+            src={staticArticle.image.src}
+            alt={staticArticle.image.alt}
+            width={staticArticle.image.width}
+            height={staticArticle.image.height}
+            class={staticArticle.image.fit === "contain" ? "h-40 md:h-56 w-auto object-contain p-8" : "max-h-[36rem] w-auto object-contain"}
+          />
+          {staticArticle.image.label && <span class="self-center pr-10 text-3xl md:text-4xl font-bold text-[#294F73]">{staticArticle.image.label}</span>}
+        </div>
+      </div>
+    )}
     {article.image_url && (
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
         <div class="rounded-2xl overflow-hidden shadow-2xl">
@@ -75,7 +93,7 @@ const publishedDate = new Date(article.published_at).toLocaleDateString("en-US",
     <!-- Article Body -->
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div
-        class="prose prose-slate prose-lg max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-a:text-[#5B9BD5] prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-800 prose-blockquote:border-[#5B9BD5] prose-blockquote:text-slate-600"
+        class="space-y-5 text-lg text-slate-600 leading-relaxed [&_a]:text-[#5B9BD5] [&_strong]:text-slate-800 prose prose-slate prose-lg max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-a:text-[#5B9BD5] prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-800 prose-blockquote:border-[#5B9BD5] prose-blockquote:text-slate-600"
         set:html={contentHtml}
       />
 
