@@ -89,7 +89,7 @@ export const staticNews: StaticArticle[] = [
       src: "/images/home/gravity-fuel-mentor-960.webp",
       width: 960,
       height: 1280,
-      alt: "Antoine Smith with the Gravity FUEL Program Coordinator",
+      alt: "Antoine Smith with Pam Alexander, Gravity FUEL Program Coordinator",
       fit: "cover"
     },
     content: `It is with great joy and gratitude that we announce that Antoine Smith, Chairman & CEO of the E³ CoE, has joined the **Gravity Center Foundation's Gravity FUEL Program** as a **Mentor**.
@@ -98,7 +98,7 @@ The Gravity FUEL Program walks alongside entrepreneurs as they build, grow and s
 
 This work is at the heart of our Mission: to eradicate progressive poverty in marginalized, underserved and underrepresented communities by empowering people with mindsets of "Excellence." We are honored to stand with the Gravity Center Foundation in building our futures together.
 
-*Pictured: Antoine Smith with the Gravity FUEL Program Coordinator.*`
+*Pictured: Antoine Smith with Pam Alexander, Gravity FUEL Program Coordinator.*`
   },
   {
     id: "static-mizar-partner",
