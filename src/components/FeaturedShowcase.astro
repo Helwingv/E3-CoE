@@ -1,0 +1,120 @@
+---
+/**
+ * Rotating showcase of featured programs, directly below the home hero.
+ * Slides come from heroSlides in src/data/featured.ts. Rotates every 7 seconds,
+ * pauses on hover or keyboard focus, and stays still for reduced motion.
+ */
+import { heroSlides } from "../data/featured";
+---
+<section class="bg-e3-900 text-white border-t-4 border-e3" aria-roledescription="carousel" aria-label="Featured programs" data-showcase>
+  <div class="mx-auto max-w-7xl px-4 py-12 lg:py-14">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-e3-300 text-sm font-bold uppercase tracking-widest mb-2">Now Enrolling</div>
+        <h2 class="text-2xl md:text-3xl font-bold">Featured Programs</h2>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" data-prev class="h-10 w-10 rounded-full border border-white/30 hover:bg-white/10 grid place-items-center" aria-label="Previous program">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button type="button" data-next class="h-10 w-10 rounded-full border border-white/30 hover:bg-white/10 grid place-items-center" aria-label="Next program">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative">
+      {heroSlides.map((s, i) => (
+        <div
+          data-slide
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${heroSlides.length}: ${s.title}`}
+          class:list={["grid lg:grid-cols-5 gap-6 lg:gap-10 items-center transition-opacity duration-700", i === 0 ? "opacity-100" : "opacity-0 pointer-events-none absolute inset-0"]}
+          aria-hidden={i === 0 ? undefined : "true"}
+        >
+          <a href={s.registerUrl} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} class="lg:col-span-3 block rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10" style={`background:${s.image.bg}`}>
+            <img
+              src={s.image.src}
+              srcset={s.image.srcset}
+              sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
+              width={s.image.width}
+              height={s.image.height}
+              alt={s.image.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              class="w-full h-auto"
+            />
+          </a>
+          <div class="lg:col-span-2">
+            <div class="inline-flex items-center gap-2 rounded-full bg-e3/20 border border-e3/40 px-3 py-1 text-xs font-bold uppercase tracking-widest text-e3-200">Ongoing Cohort</div>
+            <h3 class="mt-4 text-2xl md:text-3xl font-bold leading-tight">{s.title}</h3>
+            <p class="mt-2 text-e3-200 italic">{s.tagline}</p>
+            <p class="mt-4 text-white/80 leading-relaxed">{s.description}</p>
+            <a href={s.registerUrl} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} class="mt-6 inline-flex items-center gap-2 rounded-md bg-e3 px-5 py-3 font-semibold hover:bg-e3-600 transition-colors">
+              Register Now
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-6 flex justify-center gap-2">
+      {heroSlides.map((s, i) => (
+        <button type="button" data-dot={i} aria-label={`Show ${s.title}`} aria-current={i === 0 ? "true" : undefined} class:list={["h-2.5 rounded-full transition-all", i === 0 ? "w-8 bg-e3" : "w-2.5 bg-white/40"]}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-showcase]").forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-dot]"));
+    if (slides.length < 2) return;
+    let current = 0;
+    let timer: number | undefined;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const show = (n: number) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((el, i) => {
+        const on = i === current;
+        el.classList.toggle("opacity-100", on);
+        el.classList.toggle("opacity-0", !on);
+        el.classList.toggle("pointer-events-none", !on);
+        el.classList.toggle("absolute", !on);
+        el.classList.toggle("inset-0", !on);
+        if (on) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", "true");
+        el.querySelectorAll("a").forEach((a) => (on ? a.removeAttribute("tabindex") : a.setAttribute("tabindex", "-1")));
+      });
+      dots.forEach((d, i) => {
+        const on = i === current;
+        d.classList.toggle("w-8", on);
+        d.classList.toggle("bg-e3", on);
+        d.classList.toggle("w-2.5", !on);
+        d.classList.toggle("bg-white/40", !on);
+        if (on) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+    };
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      if (reduce) return;
+      stop();
+      timer = window.setInterval(() => show(current + 1), 7000);
+    };
+
+    root.querySelector("[data-prev]")?.addEventListener("click", () => { show(current - 1); start(); });
+    root.querySelector("[data-next]")?.addEventListener("click", () => { show(current + 1); start(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+    start();
+  });
+</script>
